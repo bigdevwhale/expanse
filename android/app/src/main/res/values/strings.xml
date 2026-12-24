@@ -1,0 +1,5 @@
+<resources>
+    <string name="widget_name">Записать мысль</string>
+    <string name="note_hint">Что запомнить?</string>
+    <string name="old_webview">Доске нужен свежий Android System WebView. Обновите его в магазине приложений и откройте Простор снова.</string>
+</resources>

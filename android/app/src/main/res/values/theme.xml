@@ -1,0 +1,10 @@
+<resources>
+    <color name="green">#26382F</color>
+    <color name="cream">#F6F1E3</color>
+    <color name="ink">#22302C</color>
+    <style name="Theme.Expanse" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/green</item>
+        <item name="android:colorAccent">#D9A441</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

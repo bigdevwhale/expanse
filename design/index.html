@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Простор</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="sketch.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><meta name="theme-color" content="#26382f">
+<script>
+if (!window.ProstorNative && (location.protocol === 'http:' || location.protocol === 'https:')) {
+  const manifest = document.createElement('link');
+  manifest.rel = 'manifest';
+  manifest.href = 'app.webmanifest';
+  document.head.append(manifest);
+}
+</script>
+</head>
+<body class="home">
+<div id="scene" aria-hidden="true"><div id="world"><img id="base" alt=""><div id="lamps"></div></div><canvas id="weather"></canvas></div>
+<div id="veil"></div>
+<canvas id="board" tabindex="0" aria-label="Доска"></canvas>
+<textarea id="edit" hidden spellcheck="false" aria-label="Текст"></textarea>
+
+<header id="top" class="ui">
+  <button class="bar icon" id="bHome" title="Все доски"><i class="t" data-i="10"></i></button>
+  <input id="title" class="bar" placeholder="Без названия" maxlength="80" aria-label="Название доски" spellcheck="false">
+  <span class="grow"></span>
+  <div class="bar seg" id="views" role="tablist"><button data-v="board" class="on">Доска</button><button data-v="cols">Колонки</button><button data-v="list">Список</button></div>
+  <button class="bar icon" id="bFind" title="Найти на доске (Ctrl+F)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></button>
+  <button class="bar icon cap" id="bShow" title="Показать по кадрам"><i class="t" data-i="13"></i><em>Показать</em></button>
+  <button class="bar icon cap wide" id="bReplay" title="Перемотать: как всё рисовалось"><i class="t" data-i="15"></i><em>Перемотать</em></button>
+  <button class="bar icon cap" id="bExport" title="Скачать"><i class="t" data-i="14"></i><em>Скачать</em></button>
+  <button class="bar icon cap" id="bPlace" title="Место и свет"><i class="t" data-i="11"></i><em>Место</em><b id="lampCount"></b></button>
+  <button class="bar icon" id="bMore" title="Ещё" aria-label="Меню доски" aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+</header>
+
+<nav id="tools" class="ui bar" aria-label="Инструменты"></nav>
+<div id="opts" class="ui bar" hidden></div>
+<div id="sel" class="ui bar" hidden></div>
+<div id="zoom" class="ui bar"><button id="bUndo" title="Отменить (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button><button id="bRedo" title="Вернуть (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button><button id="bFit" title="Показать всё (Shift+1)">100%</button><button id="bLook" title="Поднять глаза"><i class="t" data-i="12"></i></button></div>
+
+<div id="start" class="ui" hidden><h2>С чего начнём?</h2><div><button data-s="plan"><i style="--c:0;--w:0"></i><b>Спланировать</b></button><button data-s="think"><i style="--c:1;--w:0"></i><b>Придумать</b></button><button data-s="explain"><i style="--c:0;--w:1"></i><b>Объяснить</b></button><button data-s="gather"><i style="--c:1;--w:1"></i><b>Собрать</b></button></div><p id="startTip"></p></div>
+
+<div id="find" class="ui bar" hidden><input id="findQ" placeholder="Найти на доске" aria-label="Найти на доске"><span id="findN"></span><button id="findNext" aria-label="Следующее"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><button id="findX" aria-label="Закрыть поиск"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<section id="data" hidden></section>
+<section id="home"><div class="head"><h1>Простор</h1><p id="hello" role="status">Открываем библиотеку…</p><button id="retryStart" hidden onclick="location.reload()">Попробовать снова</button></div><div id="library" hidden><button id="quick">＋ Записать мысль</button><button id="browse">Мои доски</button></div><div id="sheets"></div></section>
+<div id="storageNote" role="alert" hidden>Хранилище недоступно. Доски этой вкладки временные. Скачайте копию перед закрытием.</div>
+<div id="look" hidden><p id="lookText"></p></div>
+<div id="show" hidden><button id="sPrev" aria-label="Назад">‹</button><span id="sText"></span><button id="sNext" aria-label="Дальше">›</button><button id="sEnd">Закончить</button></div>
+<div id="panel" class="sheet" hidden></div>
+<div id="toast" role="status" hidden></div>
+<input id="file" type="file" accept="image/*" multiple hidden><input id="copyFile" type="file" accept=".prostor,.json" hidden>
+<dialog id="studio"></dialog>
+<canvas id="mapView" class="ui" width="360" height="228" aria-label="Мини-карта" hidden></canvas>
+<button id="resume" class="bar" hidden>Вернуться</button>
+<button id="upBoard" class="ui bar" hidden>↑ К родительской доске</button>
+<input hidden id="attach" type="file">
+<script>
+window.addEventListener('error', event => {
+  if (event.target instanceof HTMLScriptElement) {
+    document.getElementById('hello').textContent = 'Не загрузился файл ' + event.target.getAttribute('src') + '. Распакуйте архив целиком или откройте Простор.html.';
+    document.getElementById('retryStart').hidden = false;
+  }
+}, true);
+</script>
+<script src="engine.js"></script><script src="place.js"></script><script src="app.js"></script>
+<script src="studio.js"></script><script src="arrange.js"></script><script src="media.js"></script><script src="connect.js"></script><script src="native.js"></script></body></html>

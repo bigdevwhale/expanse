@@ -1,0 +1,19 @@
+# built by tools/package.py, the checks and Gradle
+/build/
+/Простор.html
+/android/build/
+/android/app/build/
+.gradle/
+.kotlin/
+local.properties
+__pycache__/
+# full-size paintings; the cut pictures are in design/art
+/art/
+# signing
+*.jks
+*.keystore
+.env
+.idea/
+*.iml
+.claude/
+graphify-out/

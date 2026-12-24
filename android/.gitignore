@@ -1,0 +1,18 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+*.keystore
+*.jks
+__pycache__/
+# the art pipeline's working files: Codex pictures, cut sheets and phone shots (hundreds of MB); the app ships the cut drawables
+/art/
+# cut pieces before they are copied into drawable-nodpi
+/design/art/
